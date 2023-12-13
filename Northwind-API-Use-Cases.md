@@ -1,4 +1,3 @@
-# Northwind API Use Cases
 There are the following roles envisioned:
 - The `customer`/ public
 - The `operator` (that is also an employee, not all employees are operators though)
