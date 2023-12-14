@@ -32,6 +32,9 @@ The API will switch between data stores, such as Sql Server and Mongodb (respect
 **Testing** will be done partially on unit level, but will focus on component level. We will also explore integration testing under the umbrella of ms-test. There will be a test-system will allows **short ** triple AAA unit test -regardless of data requirements (this will be achieved by the builder pattern).
 
 ## Northwind Backoffice
+![image](https://github.com/Manthazar/Denobrium.Northwind/assets/76886475/7201a66b-91c8-46fa-a799-136f40ef9f7d)
+
+
 The Northwind Backoffice is the Swiss Army knife for employees to oversee and operate the companie's core business. It will materialize in a number of ways, starting as a desktop app then evolving to a web app (you may ask for the _why_ ;)).
 Since the desktop serves as an exploratory RAD tool, no automated testing will be done here. The production version though should be supported with some test automation framework.
 
