@@ -34,9 +34,12 @@ The API will switch between data stores, such as Sql Server and Mongodb (respect
 ## Northwind Backoffice
 ![image](https://github.com/Manthazar/Denobrium.Northwind/assets/76886475/7201a66b-91c8-46fa-a799-136f40ef9f7d)
 
-
 The Northwind Backoffice is the Swiss Army knife for employees to oversee and operate the companie's core business. It will materialize in a number of ways, starting as a desktop app then evolving to a web app (you may ask for the _why_ ;)).
 Since the desktop serves as an exploratory RAD tool, no automated testing will be done here. The production version though should be supported with some test automation framework.
+
+
+> [!NOTE]
+> Images not provided by the default within Microsoft's data set are most likely **AI generated **via [Stable Diffusion](https://github.com/Stability-AI/StableDiffusion)
 
 ## Northwind Gateway
 The Northwind Gateway is the keyhole of Northwind data and action to the public. In the role of proxy it will enable certain activities to be forwarded to the API (the API is not exposed to the public). In this show-case we aim the gateway being hosted on Azure representing a bridge to our (primitive) on-premise server.
