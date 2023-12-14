@@ -39,7 +39,7 @@ Since the desktop serves as an exploratory RAD tool, no automated testing will b
 
 
 > [!NOTE]
-> Images not provided by the default within Microsoft's data set are most likely **AI generated **via [Stable Diffusion](https://github.com/Stability-AI/StableDiffusion)
+> Images not provided by the default within Microsoft's data set are most likely **AI generated** via [Stable Diffusion](https://github.com/Stability-AI/StableDiffusion)
 
 ## Northwind Gateway
 The Northwind Gateway is the keyhole of Northwind data and action to the public. In the role of proxy it will enable certain activities to be forwarded to the API (the API is not exposed to the public). In this show-case we aim the gateway being hosted on Azure representing a bridge to our (primitive) on-premise server.
