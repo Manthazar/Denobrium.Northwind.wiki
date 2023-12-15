@@ -3,6 +3,7 @@ The Northwind API is the heart of the platform. It is represented by one or mult
 The API will switch between data stores, such as Sql Server and Mongodb (respective CosmosDB) based on the need and fit for use.
 
 The key principles we follow here are **Fail Fast, Yagni and DRY**. Fail Fast plays its key role at the API layer where user inputs are validated and sanitized. Validation happens with [FluentValidation](https://docs.fluentvalidation.net/en/latest/). Please note that the process of sanitizing inbound data is more or less limited to removal of trailing or leading spaces (and similar); we **do not ** aim to make sense out of a nonsense request.
+Our fundament remains [Clean Code](https://clean-code-developer.com) Grade [White](https://clean-code-developer.com/grades/grade-6-white/), this goes beyond SOLID requires continuous effort.
 
 ## Service Design
 Our service design is stateless-micro-service, small unit of work -**as small as possible, but as big as necessary**. While fat services have become rare these days, overdoing micro-services (by making them too micro) is something we want to avoid. Also, our micro-services won't call micro-services of our own API. There are two logic layers:
@@ -13,7 +14,9 @@ Our service design is stateless-micro-service, small unit of work -**as small as
 The primary API concept which we follow is REST over http. Nonetheless, our API layer is platform agnostic: it should be easy to run the backend server as an ASP.NET WebAPI application or a Service Fabric Service (or an Azure Function) -IT remains quickly evolving and experience shows that too specialized APIs are troublesome over time.
 
 ## Data Adaptation
-Internal objects/ entities are never exposed directly through the API. That is primarily to stabilize the API contracts and also have control about what exactly required to be _public_. The tool we use for conversions is [AutoMapper](https://automapper.org)
+Internal objects/ entities are never exposed directly through the API. That is primarily to stabilize the API contracts and also have control about what exactly required to be _public_. The tool we use for conversions is [AutoMapper](https://automapper.org). That is not so much because of auto-mapping, but more because of control: when well configured, `AutoMapper` will inform us when we missed a property to map or our map makes little sense.
+> [!TIP]
+> While `AutoMapper` nicely fits into our toolkit it is noteable that it is not a fast mapping tool. For most use cases, the difference is not observable, but if we were to map tens of thousand of objects, we may want to opt-out.
 
 ## Data Access
 The data layer is represented by Entity Framework Core and we work with Entity Framework Core Migrations to manage schema changes. For bulk operations though (where EF is known to be utterly slow) alternative toolkits are used. EF Core is wrapped into a repository pattern -primarily in anticipation to an alternative data source (which may not be EF core at all).
