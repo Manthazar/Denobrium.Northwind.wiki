@@ -2,8 +2,25 @@
 The Northwind API is the heart of the platform. It is represented by one or multiple instances of a REST based API. Whilest the core development is performed in .NET WEBAPI, the core code is done in such a way that it can also run as an Azure Function or Service Fabric service or whatever your .NET liking is. The list of available use cases is [here](/Docs/api-use-cases.md).
 The API will switch between data stores, such as Sql Server and Mongodb (respective CosmosDB) based on the need and fit for use.
 
-The key principles we follow here are **Fail Fast, Yagni and DRY**. Fail Fast plays its key role at the API layer where user inputs are validated and sanitized. Validation happens with [FlluentValidation](https://docs.fluentvalidation.net/en/latest/). Please note that the process of sanitizing inbound data is more or less limited to removal of trailing or leading spaces (and similar); we **do not **aim to make sense out of a nonsense request.
+The key principles we follow here are **Fail Fast, Yagni and DRY**. Fail Fast plays its key role at the API layer where user inputs are validated and sanitized. Validation happens with [FluentValidation](https://docs.fluentvalidation.net/en/latest/). Please note that the process of sanitizing inbound data is more or less limited to removal of trailing or leading spaces (and similar); we **do not ** aim to make sense out of a nonsense request.
 
-The data layer is represented by Entity Framework Core and we work with Entity Framework Core Migrations to manage schema changes. For bulk operations though (where EF is known to be utterly slow) alternative toolkits are used.
+## Service Design
+Our service design is stateless-micro-service, small unit of work -**as small as possible, but as big as necessary**. While fat services have become rare these days, overdoing micro-services (by making them too micro) is something we want to avoid. Also, our micro-services won't call micro-services of our own API. There are two logic layers:
+- an API service layer where API specifies are handle (and only those)
+- a domain service layer where our business logic is residing
 
-**Testing** will be done partially on unit level, but will focus on component level. We will also explore integration testing under the umbrella of ms-test. There will be a test-system will allows **short ** triple AAA unit test -regardless of data requirements (this will be achieved by the builder pattern). The test engine itself will remain `mstest`, but it could well be `Nunit` (if someone wanted to).
+## API
+The primary API concept which we follow is REST over http. Nonetheless, our API layer is platform agnostic: it should be easy to run the backend server as an ASP.NET WebAPI application or a Service Fabric Service (or an Azure Function) -IT remains quickly evolving and experience shows that too specialized APIs are troublesome over time.
+
+## Data Adaptation
+Internal objects/ entities are never exposed directly through the API. That is primarily to stabilize the API contracts and also have control about what exactly required to be _public_. The tool we use for conversions is [AutoMapper](https://automapper.org)
+
+## Data Access
+The data layer is represented by Entity Framework Core and we work with Entity Framework Core Migrations to manage schema changes. For bulk operations though (where EF is known to be utterly slow) alternative toolkits are used. EF Core is wrapped into a repository pattern -primarily in anticipation to an alternative data source (which may not be EF core at all).
+> [!NOTE]
+> Using the repository pattern with Entity Framework brings sooner or later hidden complexity. That is because a repository is typically targeting a single type, but a `dbcontext` may/ will hold other entities. Than can be particularly a problem when changes are saved: saving an 'order' (through the order repository) may also save 'order details' just because they are in the same `dbcontext`.
+
+## Testing
+Testing will be done partially on unit level, but will focus on component level. We will also explore integration testing under the umbrella of ms-test. There will be a test-system will allows **short ** triple AAA unit test -regardless of data requirements (this will be achieved by the builder pattern). The test engine itself will remain `mstest`, but it could well be `Nunit` (if someone wanted to). To make the tests more naturally readable, we will be using [FluentAssertions](https://github.com/fluentassertions/fluentassertions).
+
+The data store will be represented by SqLite during test runs. This may lead to issues when `SqlServer` specific functions are used by our API -our desire however is to be able to work with a range of sql based servers and versions -hence business logic should remain in the backend code base rather than the sql server.
