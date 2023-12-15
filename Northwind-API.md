@@ -1,0 +1,9 @@
+# Vision and Outline
+The Northwind API is the heart of the platform. It is represented by one or multiple instances of a REST based API. Whilest the core development is performed in .NET WEBAPI, the core code is done in such a way that it can also run as an Azure Function or Service Fabric service or whatever your .NET liking is. The list of available use cases is [here](/Docs/api-use-cases.md).
+The API will switch between data stores, such as Sql Server and Mongodb (respective CosmosDB) based on the need and fit for use.
+
+The key principles we follow here are **Fail Fast, Yagni and DRY**. Fail Fast plays its key role at the API layer where user inputs are validated and sanitized. Validation happens with [FlluentValidation](https://docs.fluentvalidation.net/en/latest/). Please note that the process of sanitizing inbound data is more or less limited to removal of trailing or leading spaces (and similar); we **do not **aim to make sense out of a nonsense request.
+
+The data layer is represented by Entity Framework Core and we work with Entity Framework Core Migrations to manage schema changes. For bulk operations though (where EF is known to be utterly slow) alternative toolkits are used.
+
+**Testing** will be done partially on unit level, but will focus on component level. We will also explore integration testing under the umbrella of ms-test. There will be a test-system will allows **short ** triple AAA unit test -regardless of data requirements (this will be achieved by the builder pattern). The test engine itself will remain `mstest`, but it could well be `Nunit` (if someone wanted to).
