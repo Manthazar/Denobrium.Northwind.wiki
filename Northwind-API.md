@@ -13,7 +13,7 @@ Our service design is stateless-micro-service, small unit of work -**as small as
 ## API
 The primary API concept which we follow is REST over http. Nonetheless, our API layer is platform agnostic: it should be easy to run the backend server as an ASP.NET WebAPI application or a Service Fabric Service (or an Azure Function) -IT remains quickly evolving and experience shows that too specialized APIs are troublesome over time.
 
-The API specification will be provided on a dedicated wiki page on this site in form of an **OpenAPI** specification.
+The API specification will be provided on a dedicated wiki page on this site in form of an **OpenAPI** specification. For the time being, the WebAPI's Swagger instance will serve as the reference.
 
 ## Data Adaptation
 Internal objects/ entities are never exposed directly through the API. That is primarily to stabilize the API contracts and also have control about what exactly required to be _public_. The tool we use for conversions is [AutoMapper](https://automapper.org). That is not so much because of auto-mapping, but more because of control: when well configured, `AutoMapper` will inform us when we missed a property to map or our map makes little sense.
