@@ -29,7 +29,7 @@ _Needless to say that we are not aiming for minimal tech stack here. Remember th
 The Northwind API is the heart of the platform. It is represented by one or multiple instances of a REST based API. Whilest the core development is performed in .NET WEBAPI, the core code is done in such a way that it can also run as an Azure Function or Service Fabric service or whatever your .NET liking is. The list of available use cases is [here](/Docs/api-use-cases.md).
 The API will switch between data stores, such as Sql Server and Mongodb (respective CosmosDB) based on the need and fit for use.
 
-**Testing** will be done partially on unit level, but will focus on component level. We will also explore integration testing under the umbrella of ms-test. There will be a test-system will allows **short ** triple AAA unit test -regardless of data requirements (this will be achieved by the builder pattern).
+More information can be found on its own [wiki](https://github.com/Manthazar/Denobrium.Northwind/wiki/Northwind-API).
 
 ## Northwind Backoffice
 ![image](https://github.com/Manthazar/Denobrium.Northwind/assets/76886475/7201a66b-91c8-46fa-a799-136f40ef9f7d)
