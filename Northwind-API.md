@@ -28,6 +28,8 @@ DevOpsSec defines that we take security needs into our workbook from the beginni
 8. ⏳ Token Expiry - Regularly expiring and renewing tokens prevents unauthorized access.
 9. 📘 Use of Security Standards and Frameworks  - Guides your API security strategy. We don't develop our own encryptions and we use maintained frameworks only.
 10. API Versioning 🔄 - Maintains different versions and branches of your application for seamless updates and deployment audits.
+> [!TIP]
+> Our security considerations are talking directly or indirectly to the OWASP [top ten](https://owasp.org/www-project-top-ten/)security problems
 
 More on the deployment/ operations side we would
 
