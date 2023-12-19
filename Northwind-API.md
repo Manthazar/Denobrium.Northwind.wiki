@@ -10,10 +10,31 @@ Our service design is stateless-micro-service, small unit of work -**as small as
 - an API service layer where API specifies are handle (and only those)
 - a domain service layer where our business logic is residing
 
+## Security Considerations
+DevOpsSec defines that we take security needs into our workbook from the beginning of our development and design process. In respect to our API design the following practices are deemed to be important:
+1. 🕵️‍♀️ Authentication  - Verifies the identity of users accessing APIs. We use token based authentication.
+2. 🚦 Authorization  - Determines permissions of authenticated users. We use role based authorization (RBAC).
+3. 🖍️ Data Redaction  - Obscures sensitive data for protection. Logging will not contain sensitive and only relevant information is exposed over our APIs.
+4. 🔒 Encryption  - Encodes data so only authorized parties can decode it. Our server will be providing a (self-signed) certificate to enable client communication encryption
+5. ❌ Error Handling  - Manages responses when things go wrong, avoiding revealing sensitive info.
+6. 🧹 Input Validation & Data Sanitization  - Checks input data and removes harmful parts. Strings for instance always deserve a special treatment.
+7. 📦 Secure Dependencies  - Ensures third-party code is free from vulnerabilities.
+8. ⏳ Token Expiry - Regularly expiring and renewing tokens prevents unauthorized access.
+9. 📘 Use of Security Standards and Frameworks  - Guides your API security strategy. We don't develop our own encryptions and we use maintained frameworks only.
+10. API Versioning 🔄 - Maintains different versions and branches of your application for seamless updates and deployment audits.
+
+More on the deployment/ operations side we would
+A. 👀 Intrusion Detection Systems  - Monitor networks for suspicious activities.
+B. 🖥️ Logging and Monitoring  - Keeps detailed logs and regularly monitors APIs. Errors for instance should not appear systematically.
+C. 📝 IP Whitelisting - Permits API access only from trusted IP addresses.
+D. ⏱️ Rate Limiting - Limit user requests to prevent overload and timing based attacks.
+E. 📋 Security Headers - Enhances site security against types of attacks like XSS.
+F. Web Application Firewall 🔥 - Protects your site from HTTP-specific attacks.
+
 ## API
 The primary API concept which we follow is REST over http. Nonetheless, our API layer is platform agnostic: it should be easy to run the backend server as an ASP.NET WebAPI application or a Service Fabric Service (or an Azure Function) -IT remains quickly evolving and experience shows that too specialized APIs are troublesome over time.
 
-The API specification will be provided on a dedicated wiki page on this site in form of an **OpenAPI** specification. For the time being, the WebAPI's Swagger instance will serve as the reference.
+The API specification will be provided on a dedicated wiki page on this site in form of an **OpenAPI** specification. For the time being, the WebAPI's Swagger instance will serve as the reference. Note that we aim to version our API and al
 
 ## Data Adaptation
 Internal objects/ entities are never exposed directly through the API. That is primarily to stabilize the API contracts and also have control about what exactly required to be _public_. The tool we use for conversions is [AutoMapper](https://automapper.org). That is not so much because of auto-mapping, but more because of control: when well configured, `AutoMapper` will inform us when we missed a property to map or our map makes little sense.
