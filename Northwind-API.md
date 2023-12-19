@@ -30,12 +30,13 @@ DevOpsSec defines that we take security needs into our workbook from the beginni
 10. API Versioning 🔄 - Maintains different versions and branches of your application for seamless updates and deployment audits.
 
 More on the deployment/ operations side we would
-A. 👀 Intrusion Detection Systems  - Monitor networks for suspicious activities.
-B. 🖥️ Logging and Monitoring  - Keeps detailed logs and regularly monitors APIs. Errors for instance should not appear systematically.
-C. 📝 IP Whitelisting - Permits API access only from trusted IP addresses.
-D. ⏱️ Rate Limiting - Limit user requests to prevent overload and timing based attacks.
-E. 📋 Security Headers - Enhances site security against types of attacks like XSS.
-F. Web Application Firewall 🔥 - Protects your site from HTTP-specific attacks.
+
+- 👀 Intrusion Detection Systems  - Monitor networks for suspicious activities.
+- 🖥️ Logging and Monitoring  - Keeps detailed logs and regularly monitors APIs. Errors for instance should not appear systematically.
+- 📝 IP Whitelisting - Permits API access only from trusted IP addresses.
+- ⏱️ Rate Limiting - Limit user requests to prevent overload and timing based attacks.
+- 📋 Security Headers - Enhances site security against types of attacks like XSS.
+- 🔥 Web Application Firewall - Protects your site from HTTP-specific attacks.
 
 ## API
 The primary API concept which we follow is REST over http. Nonetheless, our API layer is platform agnostic: it should be easy to run the backend server as an ASP.NET WebAPI application or a Service Fabric Service (or an Azure Function) -IT remains quickly evolving and experience shows that too specialized APIs are troublesome over time.
