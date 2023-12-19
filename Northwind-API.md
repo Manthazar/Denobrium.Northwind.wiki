@@ -43,7 +43,10 @@ The primary API concept which we follow is REST over http. Nonetheless, our API 
 The API specification will be provided on a dedicated wiki page on this site in form of an **OpenAPI** specification. For the time being, the WebAPI's Swagger instance will serve as the reference. Note that we aim to version our API and al
 
 ## Data Adaptation
-Internal objects/ entities are never exposed directly through the API. That is primarily to stabilize the API contracts and also have control about what exactly required to be _public_. The tool we use for conversions is [AutoMapper](https://automapper.org). That is not so much because of auto-mapping, but more because of control: when well configured, `AutoMapper` will inform us when we missed a property to map or our map makes little sense.
+Internal objects/ entities are never exposed directly through the API. That is primarily to stabilize the API contracts and also have control about what exactly required to be _public_. The tool we use for conversions is [AutoMapper](https://automapper.org). That is not so much because of auto-mapping, but more because of control: when well configured, `AutoMapper` will 
+- inform us when we missed a property to map or our map makes little sense. this is a great helper to ensure that our mappings are up to date.
+- enable transitive mappings; keep the number of mapping code at the minimum
+
 > [!TIP]
 > While `AutoMapper` nicely fits into our toolkit it is noteable that it is not a fast mapping tool. For most use cases, the difference is not observable, but if we were to map tens of thousand of objects, we may want to opt-out.
 
