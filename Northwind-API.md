@@ -24,7 +24,7 @@ DevOpsSec defines that we take security needs into our workbook from the beginni
 4. 🔒 Encryption  - Encodes data so only authorized parties can decode it. Our server will be providing a (self-signed) certificate to enable client communication encryption
 5. ❌ Error Handling  - Manages responses when things go wrong, avoiding revealing sensitive info.
 6. 🧹 Input Validation & Data Sanitization  - Checks input data and removes harmful parts. Strings for instance always deserve a special treatment.
-7. 📦 Secure Dependencies  - Ensures third-party code is free from vulnerabilities.
+7. 📦 Secure Dependencies  - Ensures third-party code is free from vulnerabilities. We include vulnerability checks both on NUGET and NPM packages.
 8. ⏳ Token Expiry - Regularly expiring and renewing tokens prevents unauthorized access.
 9. 📘 Use of Security Standards and Frameworks  - Guides your API security strategy. We don't develop our own encryptions and we use maintained frameworks only.
 10. API Versioning 🔄 - Maintains different versions and branches of your application for seamless updates and deployment audits.
