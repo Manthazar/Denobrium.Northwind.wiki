@@ -11,10 +11,10 @@ Our service design is stateless-micro-service, small unit of work -**as small as
 - a domain service layer where our business logic is residing
 
 In addition to that, we plan to use only a small set of third party frameworks which are well known and maintained:
-- Entity Framework Core for data layer interactions
-- AutoMapper for data mappings
-- FluentValidation for (inbound) data validation
-- FluentAsserts for unit and component testing
+- `Entity Framework Core` for data layer interactions
+- `AutoMapper` for data mappings
+- `FluentValidation` for (inbound) data validation
+- `FluentAsserts` for unit and component testing
 
 ## Security Considerations
 DevOpsSec defines that we take security needs into our workbook from the beginning of our development and design process. In respect to our API design the following practices are deemed to be important:
