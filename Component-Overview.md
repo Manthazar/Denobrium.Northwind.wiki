@@ -1,13 +1,5 @@
-> [!IMPORTANT]
-> Northwind Trades and underlying data are pure fiction. Similarities to existing indiciduals and entities are not intended.
->
-> Denobrium Northwind is a show-case, a sandbox, conversation opener and incubator for all technical aspects which are typical business use cases. It is based on Microsoft's Northwind data store [sql](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql/linq/downloading-sample-databases).
-
-# Scope
-Denobrium Northwind aims to represent an entire business application around whatever Northind Trades is trading with. We will touch base on many technologies and demonstrate how they can be embeded into an existing or new application platform. It will have tooling for employees, analysts, operators and a frontend for suppliers to maintain their products.
-
 > [!NOTE]
-> Since this is a private illustration, outlined components will appear in the repository over time.
+> Since this is a private illustration, outlined components will appear in the repository over time, i.e. in their respective milestones.
 
 # The Vision 
 ![platform-overview-draft.png](https://github.com/Manthazar/Denobrium.Northwind/blob/main/Docs/northwind-trades-platform-draft.png)
@@ -16,8 +8,8 @@ Out from above vision, the following applications should be called out:
 - **Northwind API**: Hosted on premises, it provides an API for held data and supported operative and supplementary processes
 - **Northwind Backoffice** v1: A UWP based intranet application serving as a quick prototyping tool for all API functions and visualizations above. We will explore here WinUI3 as well
 - Northwind BackOffice v2: Replaces v1 by migrating functions to a modern web app technology such as React.
-- Northwind Gateway: Hosted on Azure (Azure Function), it will serve as a proxy to enabled endpoints of the on-premises API.
-- Northwind WebShop: A simple webshop for products of Northwind
+- Northwind Gateway: Hosted on Azure (Azure Function) as a reverse proxy, it will serve as a proxy to enabled endpoints of the on-premises API.
+- Northwind WebShop: A simple web shop for products of Northwind
 - Northwind Trades: A simple shop app for products of Northwind made for mobile devices
 
 _Needless to say that we are not aiming for minimal tech stack here. Remember that this repository is also an incubator where we want to see and compare things evolving._
