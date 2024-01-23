@@ -27,7 +27,7 @@ In particular, the first frontend we do will be using a desktop technology, such
 ![roadmap01](Images/roadmap-01.png)
 
 ## Milestone 2 - MVP - Activation
-This MVP will add the critical functionality for a market place: placement and observation of orders plus a way to batch import product data. This platform could go-live.
+This MVP will add the critical functionality for a market place: placement and observation of orders plus a way to batch import product data. This milestone of the platform could go-live (whilst it has several significant limitations).
 
 **NEW**:
 - A new web frontend will be made available on our web app storage
