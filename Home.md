@@ -21,17 +21,22 @@ This MVP demonstrates that our general idea of the trading platform will operate
 1. Clients cannot place orders directly -this has to be done by a back office team member
 2. Supplier products needs to manually added by a back office team member.
 
+--> This is a purely foundation and exploratory milestone and is not public facing (but VPN)
+
 In particular, the first frontend we do will be using a desktop technology, such as WinUi: the Northwind Backoffice.
 ![roadmap01](Images/roadmap-01.png)
 
 ## Milestone 2 - MVP - Activation
-This MVP will add the critical functionality for a market place: placement and observation of orders plus a way to batch import product data.
+This MVP will add the critical functionality for a market place: placement and observation of orders plus a way to batch import product data. This platform could go-live.
 
-NEW:
+**NEW**:
 - A new web frontend will be made available on our web app storage
 - A web proxy will be created which serves as the sole endpoint of our new client frontend
 
-OPTION:
+CHANGE:
+- The former web facing WPF BackOffice tool will move behind firewalls 
+
+**OPTION**:
 - Our on premises API could move to the cloud (in form of an Azure App Service) (together with the primary data store)
 ![roadmap02](Images/roadmap-02.png)
 
