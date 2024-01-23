@@ -9,4 +9,4 @@ Denobrium Northwind aims to represent an entire business application around what
 Roadmap
 
 Components
-The components of this show case will appear over time (never forget that this is a private project). An overview is provided (Component-Overview)[https://github.com/Manthazar/Denobrium.Northwind/wiki/Component-Overview]
+The components of this show case will appear over time (never forget that this is a private project). An overview is provided [Component-Overview](https://github.com/Manthazar/Denobrium.Northwind/wiki/Component-Overview)
