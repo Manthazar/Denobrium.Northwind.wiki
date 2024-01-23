@@ -23,7 +23,7 @@ This MVP demonstrates that our general idea of the trading platform will operate
 
 --> This is a purely foundation and exploratory milestone and is not public facing (but VPN)
 
-In particular, the first frontend we do will be using a desktop technology, such as WinUi: the Northwind Backoffice.
+In particular, the first frontend we do will be using a desktop technology, such as WinUi to enable rapid prototyping: the Northwind Backoffice.
 ![roadmap01](Images/roadmap-01.png)
 
 ## Milestone 2 - MVP - Activation
@@ -33,8 +33,8 @@ This MVP will add the critical functionality for a market place: placement and o
 - A new web frontend will be made available on our web app storage
 - A web proxy will be created which serves as the sole endpoint of our new client frontend
 
-CHANGE:
-- The former web facing WPF BackOffice tool will move behind firewalls 
+**CHANGE**:
+- The former web facing WPF BackOffice tool will move behind firewalls and will be further used as part of **rapid prototyping** (of new functions)
 
 **OPTION**:
 - Our on premises API could move to the cloud (in form of an Azure App Service) (together with the primary data store)
