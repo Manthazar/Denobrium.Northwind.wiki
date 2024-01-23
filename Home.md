@@ -40,7 +40,13 @@ This MVP will add the critical functionality for a market place: placement and o
 - Our on premises API could move to the cloud (in form of an Azure App Service) (together with the primary data store)
 ![roadmap02](Images/roadmap-02.png)
 
+## Milestone 3
+![roadmap04](Images/roadmap-03.png)
 
+## Milestone 4 - Polishing
+![roadmap04](Images/roadmap-04.png)
+
+## Milestone 5 - Performance and Scaling
 
 # Components
 The components of this show case will appear over time (never forget that this is a private project). An overview is provided [here](https://github.com/Manthazar/Denobrium.Northwind/wiki/Component-Overview)
